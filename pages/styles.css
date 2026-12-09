@@ -50,3 +50,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .publication code { font-size: 18px; color: var(--nuit); }
 table.resultats { border-collapse: collapse; max-width: 760px; width: 100%; }
 table.resultats th, table.resultats td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--bord); }
+/* fenêtre ouverte par la barre d'actions de l'hôte (joueur) */
+.fenetre { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; background: rgba(20, 27, 52, 0.5); }
+.fenetre-contenu { width: 100%; max-width: 480px; padding: 20px; border-radius: 12px; background: white; display: grid; gap: 12px; }
+.fenetre-contenu h2 { margin: 0; }
