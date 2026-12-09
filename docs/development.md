@@ -25,6 +25,25 @@
 - Le stockage change de format par des **migrations déclaratives** dans le manifeste (`stockage.migrations`), que
   Pégase applique après une sauvegarde.
 
+## Barre d'actions du joueur (Pégase 1.61.0)
+
+Quand `contexte.barre` est vrai, l'hôte affiche au-dessus du titre une barre que le joueur remplit
+(`src/joueur/joueur.ts`) :
+
+```ts
+const contexte = await p.demarrer();
+if (contexte.barre) {
+  await p.joueur.barre.definir({ actions: [{ id: 'accueil', courante: false }], statut: '3/8 · 2 pts' });
+  p.joueur.barre.surAction((id) => { if (id === 'accueil') ouvrirAccueil(); });
+}
+```
+
+- Actions standards `accueil`, `etapes`, `plan` : libellé et icône traduits par l'hôte (`libelle` pour les renommer) ;
+  5 actions au plus, `courante` pour la fenêtre ouverte, `badge` et `statut` courts.
+- Chaque appel remplace la barre : ne la renvoyer que quand elle change. Une liste vide la retire.
+- L'extension ouvre **sa** fenêtre (`role="dialog"`, reste de la page `inert`, Échap pour fermer).
+- Sans `contexte.barre` (hôte plus ancien, pages des auteurs), le joueur garde sa propre navigation.
+
 ## Commandes
 
 ```sh
