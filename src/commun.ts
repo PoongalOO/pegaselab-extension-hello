@@ -46,7 +46,7 @@ export function expliquer(erreur: unknown): string {
     case 'conflit': return 'Le contenu a été modifié ailleurs : rechargez la page.';
     case 'quota_depasse': return 'L\'espace de stockage de l\'extension est plein.';
     case 'annule_par_utilisateur': return 'Action annulée.';
-    case 'introuvable': return 'Introuvable.';
+    case 'introuvable': return erreur.message || 'Introuvable.';
     default: return erreur.message;
   }
 }
