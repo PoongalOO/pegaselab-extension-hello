@@ -19,6 +19,7 @@ son artefact publié, une archive `.pegext` contrôlée par son empreinte SHA-25
 | Mini-espace de création : projets de cartes à question | pages `mes-cartes` et `edition` | `projets:*` |
 | Parcours publié dans le lecteur de Pégase (code `ext-…`), joué sans compte, résultats pour l'auteur (1.2.0) | page `edition`, joueur | `parcours:publier`, `resultats:lire` (facultatives) |
 | Barre d'actions de l'hôte (Pégase 1.61.0) : « Accueil » ouvre la fenêtre du joueur (continuer ou recommencer), statut « carte/total · points » à côté du titre (1.3.0) | joueur | — |
+| Retrait du lecteur (« Retirer du lecteur »), parcours retiré affiché comme tel ; messages du Core affichés (1.3.1) | page `edition` | `parcours:publier` (facultative) |
 
 Le module tourne dans une iframe isolée par le navigateur : il ne voit ni les cookies, ni la session, ni le reste du
 portail, et ne peut contacter aucun serveur. Tout passe par le pont de Pégase, qui vérifie chaque appel.
