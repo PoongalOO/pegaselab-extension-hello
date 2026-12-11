@@ -142,7 +142,13 @@ function publication(): HTMLElement | null {
     return null;
   }
   const bloc = el('section', { class: 'carte-bloc publication', 'aria-label': 'Publication dans le lecteur' });
-  if (projet.publication) {
+  if (projet.publication?.retrait) {
+    // retiré du lecteur (ici ou par une autre page) : plus jouable, même code à la prochaine publication
+    bloc.append(
+      el('p', {}, 'Retiré du lecteur de Pégase, code ', el('code', { texte: projet.publication.code })),
+      el('p', { class: 'discret', texte: 'Publiez-le de nouveau pour qu\'il soit joué avec le même code.' }),
+    );
+  } else if (projet.publication) {
     bloc.append(
       el('p', {}, 'Publié dans le lecteur de Pégase, code ', el('code', { texte: projet.publication.code })),
       el('p', { class: 'discret', texte: `Adresse : ${projet.publication.adresse ?? ''}` }),
@@ -152,7 +158,7 @@ function publication(): HTMLElement | null {
     bloc.append(el('p', { texte: 'Publiez le projet pour qu\'il soit joué dans le lecteur de Pégase avec son code.' }));
   }
   if (peutPublier) {
-    const publier = el('button', { type: 'button', class: 'secondaire', texte: projet.publication ? 'Publier de nouveau' : 'Publier dans le lecteur' });
+    const publier = el('button', { type: 'button', class: 'secondaire', texte: projet.publication && !projet.publication.retrait ? 'Publier de nouveau' : 'Publier dans le lecteur' });
     publier.addEventListener('click', async () => {
       try {
         const publie = await p.projets.publier(projet.id); // confirmation demandée par Pégase
@@ -164,6 +170,21 @@ function publication(): HTMLElement | null {
       }
     });
     bloc.append(publier);
+    if (projet.publication && !projet.publication.retrait) {
+      // retrait : plus jouable ni téléchargeable, résultats des parties commencées encore reçus
+      const retirer = el('button', { type: 'button', class: 'secondaire', texte: 'Retirer du lecteur' });
+      retirer.addEventListener('click', async () => {
+        try {
+          const retire = await p.projets.depublier(projet.id); // confirmation demandée par Pégase
+          projet = { ...projet, publication: retire };
+          p.message('succes', 'Parcours retiré du lecteur.');
+          afficher();
+        } catch (erreur) {
+          p.message('alerte', expliquer(erreur));
+        }
+      });
+      bloc.append(retirer);
+    }
   }
   if (projet.publication && contexte.permissions.includes('resultats:lire')) {
     const tableau = el('table', { class: 'resultats' });
